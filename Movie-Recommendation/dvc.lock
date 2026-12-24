@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  process:
+    cmd: py -3 src/data/process.py
+    deps:
+    - path: data/raw/top10K-TMDB-movies.csv
+      hash: md5
+      md5: fbbc4d224c1dd1d7a39a9264b7671635
+      size: 3515425
+    - path: src/data/process.py
+      hash: md5
+      md5: ef2e54cc1b3e52a0045db745da8b847a
+      size: 521
+    outs:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 602fc1ae19af6cba01f95ac67354a602
+      size: 3515362
+  featurize:
+    cmd: py -3 src/features/build_features.py
+    deps:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 602fc1ae19af6cba01f95ac67354a602
+      size: 3515362
+    - path: src/features/build_features.py
+      hash: md5
+      md5: 9d97583115943a7965bc3feb0b388ee9
+      size: 1077
+    outs:
+    - path: data/features/features.csv
+      hash: md5
+      md5: a490ec2dbdbf45d5772970db92590dec
+      size: 3208406
+  train:
+    cmd: py -3 src/models/train.py
+    deps:
+    - path: data/features/features.csv
+      hash: md5
+      md5: a490ec2dbdbf45d5772970db92590dec
+      size: 3208406
+    - path: src/models/train.py
+      hash: md5
+      md5: 80099e77e4697d21bb9cff10d3c0a8f4
+      size: 2004
+    params:
+      params.yaml:
+        train:
+          input_path: data/features/features.csv
+          max_features: 10000
+          stop_words: english
+          n_components: 100
+          random_state: 42
+          top_k: 5
+          similarity: cosine
+          tfidf_model_path: models/tfidf_model.joblib
+          lsa_model_path: models/lsa_model.joblib
+    outs:
+    - path: models/lsa_model.joblib
+      hash: md5
+      md5: 733b57438239d252745b1b0be5da6a68
+      size: 16688674
+    - path: models/tfidf_model.joblib
+      hash: md5
+      md5: 86555b3eae90366a5ba4056b83d3e10d
+      size: 3574941
+  evaluate:
+    cmd: py -3 src/models/evaluate.py
+    deps:
+    - path: models/lsa_model.joblib
+      hash: md5
+      md5: 733b57438239d252745b1b0be5da6a68
+      size: 16688674
+    - path: models/tfidf_model.joblib
+      hash: md5
+      md5: 86555b3eae90366a5ba4056b83d3e10d
+      size: 3574941
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 752c4ee6b8fcb7fea760ec278f15fc44
+      size: 5604
+    params:
+      params.yaml:
+        evaluate:
+          top_k: 5
+          metrics_path: reports/metrics.json
+        train.lsa_model_path: models/lsa_model.joblib
+        train.similarity: cosine
+        train.tfidf_model_path: models/tfidf_model.joblib
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 282a7b62fd68e9223abd153360c335a2
+      size: 250
+    - path: reports/recommendations.csv
+      hash: md5
+      md5: 7a741b737ea52ada86c3fe0fdcf07017
+      size: 13513
