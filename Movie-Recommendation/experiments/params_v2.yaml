@@ -1,0 +1,42 @@
+# ==============================
+# 1. Data Processing
+# ==============================
+process:
+  input_path: data/raw/top10K-TMDB-movies.csv
+  output_path: data/processed/cleaned.csv
+
+# ==============================
+# 2. Feature Engineering
+# ==============================
+features:
+  input_path: data/processed/cleaned.csv
+  output_path: data/features/features.csv
+
+# ==============================
+# 3. Model Training
+# ==============================
+train:
+  input_path: data/features/features.csv
+
+  # TF-IDF
+  max_features: 8000
+  stop_words: english
+
+  # LSA (TruncatedSVD)
+  n_components: 100
+  random_state: 42
+
+  # Recommendation
+  top_k: 5
+  similarity: cosine
+
+  # Model saving
+  tfidf_model_path: models/tfidf_model.joblib
+  lsa_model_path: models/lsa_model.joblib
+
+# ==============================
+# 4. Evaluation
+# ==============================
+evaluate:
+  top_k: 5
+  metrics_path: reports/metrics.json

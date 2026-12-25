@@ -19,7 +19,7 @@ train:
   input_path: data/features/features.csv
 
   # TF-IDF
-  max_features: 10000
+  max_features: 8000
   stop_words: english
 
   # LSA (TruncatedSVD)

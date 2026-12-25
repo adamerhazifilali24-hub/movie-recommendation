@@ -47,7 +47,7 @@ stages:
       params.yaml:
         train:
           input_path: data/features/features.csv
-          max_features: 10000
+          max_features: 8000
           stop_words: english
           n_components: 100
           random_state: 42
@@ -58,12 +58,12 @@ stages:
     outs:
     - path: models/lsa_model.joblib
       hash: md5
-      md5: 733b57438239d252745b1b0be5da6a68
-      size: 16688674
+      md5: db31f58ecf94abb58d795b5d000d9053
+      size: 14961618
     - path: models/tfidf_model.joblib
       hash: md5
-      md5: 86555b3eae90366a5ba4056b83d3e10d
-      size: 3574941
+      md5: a25b12965df47bdc788928622fff3da4
+      size: 3367949
   evaluate:
     cmd: py -3 src/models/evaluate.py
     deps:
