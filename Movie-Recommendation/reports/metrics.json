@@ -1,0 +1,12 @@
+{
+    "tfidf": {
+        "precision_at_5": 0.368,
+        "hit_rate_at_5": 0.84,
+        "coverage_at_5": 0.933093
+    },
+    "lsa": {
+        "precision_at_5": 0.208,
+        "hit_rate_at_5": 0.48,
+        "coverage_at_5": 0.910291
+    }
+}

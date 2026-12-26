@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   process:
-    cmd: py -3 src/data/process.py
+    cmd: python src/data/process.py
     deps:
     - path: data/raw/top10K-TMDB-movies.csv
       hash: md5
@@ -17,7 +17,7 @@ stages:
       md5: 602fc1ae19af6cba01f95ac67354a602
       size: 3515362
   featurize:
-    cmd: py -3 src/features/build_features.py
+    cmd: python src/features/build_features.py
     deps:
     - path: data/processed/cleaned.csv
       hash: md5
@@ -33,7 +33,7 @@ stages:
       md5: a490ec2dbdbf45d5772970db92590dec
       size: 3208406
   train:
-    cmd: py -3 src/models/train.py
+    cmd: python src/models/train.py
     deps:
     - path: data/features/features.csv
       hash: md5
@@ -58,27 +58,27 @@ stages:
     outs:
     - path: models/lsa_model.joblib
       hash: md5
-      md5: db31f58ecf94abb58d795b5d000d9053
+      md5: f18289312e42f7612b96d8099860f96e
       size: 14961618
     - path: models/tfidf_model.joblib
       hash: md5
-      md5: a25b12965df47bdc788928622fff3da4
+      md5: 3b6b992f56ee2ea694cf1701e5a69891
       size: 3367949
   evaluate:
-    cmd: py -3 src/models/evaluate.py
+    cmd: python src/models/evaluate.py
     deps:
     - path: models/lsa_model.joblib
       hash: md5
-      md5: 733b57438239d252745b1b0be5da6a68
-      size: 16688674
+      md5: f18289312e42f7612b96d8099860f96e
+      size: 14961618
     - path: models/tfidf_model.joblib
       hash: md5
-      md5: 86555b3eae90366a5ba4056b83d3e10d
-      size: 3574941
+      md5: 3b6b992f56ee2ea694cf1701e5a69891
+      size: 3367949
     - path: src/models/evaluate.py
       hash: md5
-      md5: 752c4ee6b8fcb7fea760ec278f15fc44
-      size: 5604
+      md5: cc06069c222a98dd628216b110ebaa1b
+      size: 5946
     params:
       params.yaml:
         evaluate:
@@ -90,9 +90,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 282a7b62fd68e9223abd153360c335a2
-      size: 250
+      md5: effb87a51052d9189418284ef70110ba
+      size: 251
     - path: reports/recommendations.csv
       hash: md5
-      md5: 7a741b737ea52ada86c3fe0fdcf07017
-      size: 13513
+      md5: 13d83f81ec51c16a242c1c2854bc42f6
+      size: 13565

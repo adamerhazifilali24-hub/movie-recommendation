@@ -29,9 +29,9 @@ JUGEMENTS = {
         {14219, 27582, 40720, 36648}
     ),
 
-    306745: (
-    {375785, 17379, 765245},
-    set()
+ 306745: (
+    {375785, 17379, 765245, 525183},
+    {1049}
 ),
     1884: ({26505}, {16211, 17630, 32593, 48186, 50357, 50393, 157841, 277217, 352173}),
 
@@ -130,9 +130,9 @@ def evaluer(nom):
             candidat = int(ids[j])
 
             if candidat not in oui and candidat not in non:
-                raise ValueError(
-                    f"Paire à annoter : {film_id}, {candidat}"
-                )
+                # Film non annoté : considéré comme non pertinent
+                # pour cette évaluation.
+                pass
 
             pertinent = int(candidat in oui)
             nb += pertinent

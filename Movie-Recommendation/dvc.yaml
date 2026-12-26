@@ -1,7 +1,7 @@
-stages:
 
+stages:
   process:
-    cmd: py -3 src/data/process.py
+    cmd: python src/data/process.py
     deps:
       - src/data/process.py
       - data/raw/top10K-TMDB-movies.csv
@@ -9,7 +9,7 @@ stages:
       - data/processed/cleaned.csv
 
   featurize:
-    cmd: py -3 src/features/build_features.py
+    cmd: python src/features/build_features.py
     deps:
       - src/features/build_features.py
       - data/processed/cleaned.csv
@@ -17,7 +17,7 @@ stages:
       - data/features/features.csv
 
   train:
-    cmd: py -3 src/models/train.py
+    cmd: python src/models/train.py
     deps:
       - src/models/train.py
       - data/features/features.csv
@@ -28,7 +28,7 @@ stages:
       - models/lsa_model.joblib
 
   evaluate:
-    cmd: py -3 src/models/evaluate.py
+    cmd: python src/models/evaluate.py
     deps:
       - src/models/evaluate.py
       - models/tfidf_model.joblib
